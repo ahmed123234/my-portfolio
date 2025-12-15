@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Backend Developer Portfolio</title>
+    
+    <!-- Tailwind CSS (for styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons (for icons like Menu, Github, etc.) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config to match the exact colors if needed, though standard Tailwind colors work well -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar to match the dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa; 
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 min-h-screen font-sans selection:bg-blue-500/30">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm z-50 border-b border-blue-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                    JD
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-8">
+                    <a href="#about" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">About</a>
+                    <a href="#skills" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">Skills</a>
+                    <a href="#projects" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">Projects</a>
+                    <a href="#experience" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">Experience</a>
+                    <a href="#contact" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-blue-400">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                    <i data-lucide="x" id="close-icon" class="hidden"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+                <a href="#about" class="block w-full text-left px-4 py-2 text-slate-300 hover:text-blue-400 hover:bg-slate-800 rounded mobile-link">About</a>
+                <a href="#skills" class="block w-full text-left px-4 py-2 text-slate-300 hover:text-blue-400 hover:bg-slate-800 rounded mobile-link">Skills</a>
+                <a href="#projects" class="block w-full text-left px-4 py-2 text-slate-300 hover:text-blue-400 hover:bg-slate-800 rounded mobile-link">Projects</a>
+                <a href="#experience" class="block w-full text-left px-4 py-2 text-slate-300 hover:text-blue-400 hover:bg-slate-800 rounded mobile-link">Experience</a>
+                <a href="#contact" class="block w-full text-left px-4 py-2 text-slate-300 hover:text-blue-400 hover:bg-slate-800 rounded mobile-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl sm:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                Java Backend Developer
+            </h1>
+            <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+                Building scalable, high-performance backend systems with Java, Spring Boot, and modern cloud technologies. Passionate about solving complex problems and architecting robust solutions.
+            </p>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all transform hover:scale-105 text-white">
+                    View My Work
+                </a>
+                <a href="#contact" class="px-8 py-3 border-2 border-blue-400 text-blue-400 rounded-lg font-semibold hover:bg-blue-400/10 transition-all">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50 scroll-mt-16">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-8 flex items-center gap-3 text-white">
+                <span class="w-1 h-10 bg-gradient-to-b from-blue-400 to-cyan-400 rounded"></span>
+                About Me
+            </h2>
+            <p class="text-lg text-slate-300 leading-relaxed mb-6">
+                I'm a dedicated Java backend developer with a passion for building scalable, efficient systems that solve real-world problems. With expertise in microservices architecture, I thrive on designing APIs that handle millions of transactions while maintaining sub-second latency. I'm driven by the challenge of optimizing complex systems, and staying at the forefront of backend technology trends.
+            </p>
+            <p class="text-lg text-slate-300 leading-relaxed">
+                When I'm not coding, I contribute to open-source projects and write technical articles about backend best practices, system design, and Java ecosystem innovations.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 flex items-center gap-3 text-white">
+                <span class="w-1 h-10 bg-gradient-to-b from-blue-400 to-cyan-400 rounded"></span>
+                Technical Skills
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Category 1 -->
+                <div class="bg-slate-800/50 border border-blue-500/20 rounded-lg p-6 hover:border-blue-500/50 transition-colors">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Java</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Python</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">JavaScript</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">SQL</span>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="bg-slate-800/50 border border-blue-500/20 rounded-lg p-6 hover:border-blue-500/50 transition-colors">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Frameworks & Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Spring Boot</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Hibernate</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Maven</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">PostMan</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">GitHub</span>
+                        <!-- <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors"></span> -->
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Git</span>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="bg-slate-800/50 border border-blue-500/20 rounded-lg p-6 hover:border-blue-500/50 transition-colors">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Databases</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">PostgreSQL</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">MySQL</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">MongoDB</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Redis</span>
+                        <!-- <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Elasticsearch</span> -->
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="bg-slate-800/50 border border-blue-500/20 rounded-lg p-6 hover:border-blue-500/50 transition-colors">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Architecture & Cloud</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Microservices</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">REST APIs</span>
+                        <!-- <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">AWS</span> -->
+                        <!-- <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Google Cloud</span> -->
+                        <!-- <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">CI/CD</span> -->
+                        <!-- <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium hover:bg-blue-500/30 transition-colors">Apache Kafka</span> -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50 scroll-mt-16">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 flex items-center gap-3 text-white">
+                <span class="w-1 h-10 bg-gradient-to-b from-blue-400 to-cyan-400 rounded"></span>
+                Featured Projects
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Project 1 -->
+                <div class="bg-slate-900/50 border border-blue-500/20 rounded-lg overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 group">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-300 mb-2 group-hover:text-blue-200 transition-colors">Movie Reservation Service Backend</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            A high-fidelity backend API built with Spring Boot, managing user authentication, real-time seat reservation, movie scheduling, user profiles, and administrative reporting for a complex service platform.
+                        </p>
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Spring Boot</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">MySQL</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Docker</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Spring Security</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Apache Kafka</span>
+                            </div>
+                            <p class="text-sm text-green-400 font-semibold">
+                                Implemented real-time seat locking, achieving 99.9% data consistency during peak concurrent reservations.
+                            </p>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/ahmed123234/Movie_Reservation_Service_Backend" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-slate-900/50 border border-blue-500/20 rounded-lg overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 group">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-300 mb-2 group-hover:text-blue-200 transition-colors">Car Rental Management API</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            A comprehensive, production-ready Spring Boot REST API for car rental management, featuring complete 
+                            infrastructure setup, integration of monitoring tools, and extensive unit/integration testing coverage.
+                        </p>
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Java</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Redis</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">REST API</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Spring Boot</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Docker</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Testing (JUnit/Mockito)</span>
+                            </div>
+                            <p class="text-sm text-green-400 font-semibold">Designed and tested the API to support over 10,000 daily rental transactions with optimized response times.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/ahmed123234/Car-Rental-API" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <!-- <div class="bg-slate-900/50 border border-blue-500/20 rounded-lg overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 group">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-300 mb-2 group-hover:text-blue-200 transition-colors">RESTful API Gateway</h3>
+                        <p class="text-slate-400 text-sm mb-4">Centralized API management layer with authentication, rate limiting, and request routing for multiple backend services.</p>
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Spring Cloud</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">JWT</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">MySQL</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Docker</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">CI/CD</span>
+                            </div>
+                            <p class="text-sm text-green-400 font-semibold">99.9% uptime, &lt;100ms average response</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Project 4 -->
+                <!-- <div class="bg-slate-900/50 border border-blue-500/20 rounded-lg overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 group">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-300 mb-2 group-hover:text-blue-200 transition-colors">Data Migration Tool</h3>
+                        <p class="text-slate-400 text-sm mb-4">Automated ETL solution for migrating legacy data to modern databases with validation and error handling.</p>
+                        <div class="mb-4">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Java</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">PostgreSQL</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">MongoDB</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Maven</span>
+                                <span class="text-xs px-2 py-1 bg-slate-800 text-cyan-300 rounded border border-cyan-500/30">Hibernate</span>
+                            </div>
+                            <p class="text-sm text-green-400 font-semibold">Migrated 50M+ records with 99.99% accuracy</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Code
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 scroll-mt-16">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 flex items-center gap-3 text-white">
+                <span class="w-1 h-10 bg-gradient-to-b from-blue-400 to-cyan-400 rounded"></span>
+                Experience
+            </h2>
+            <div class="space-y-8">
+                
+                <div class="flex gap-6 pb-8 border-b border-blue-500/20 last:border-b-0">
+                    <div class="w-1 bg-gradient-to-b from-blue-400 to-cyan-400 rounded shrink-0"></div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-blue-300">Backend Developer</h3>
+                        <p class="text-cyan-400 font-semibold">Exalt Ltd.</p>
+                        <p class="text-slate-400 text-sm mb-2">7-2022 - 10-2022</p>
+                        <p class="text-slate-300">Leading the design and implementation of scalable microservices architecture</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 pb-8 border-b border-blue-500/20 last:border-b-0">
+                    <div class="w-1 bg-gradient-to-b from-blue-400 to-cyan-400 rounded shrink-0"></div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-blue-300">Software Developer</h3>
+                        <p class="text-cyan-400 font-semibold">Self Employed</p>
+                        <p class="text-slate-400 text-sm mb-2">2023 - present</p>
+                        <p class="text-slate-300">Developed and maintained RESTful APIs serving millions of requests daily</p>
+                    </div>
+                </div>
+
+                <!-- <div class="flex gap-6 pb-8 border-b border-blue-500/20 last:border-b-0">
+                    <div class="w-1 bg-gradient-to-b from-blue-400 to-cyan-400 rounded shrink-0"></div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-blue-300">Junior Backend Developer</h3>
+                        <p class="text-cyan-400 font-semibold">StartUp Labs</p>
+                        <p class="text-slate-400 text-sm mb-2">2019 - 2020</p>
+                        <p class="text-slate-300">Built backend features for e-commerce platform, worked with Spring Boot and PostgreSQL</p>
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-800/50 scroll-mt-16">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 flex items-center gap-3 text-white">
+                <span class="w-1 h-10 bg-gradient-to-b from-blue-400 to-cyan-400 rounded"></span>
+                Get In Touch
+            </h2>
+
+            <!-- Contact Info -->
+            <div class="mb-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="mailto:ahmadghnnam60@gmail.com" class="flex items-center gap-3 p-4 bg-slate-900/50 border border-blue-500/20 rounded-lg hover:border-blue-500/50 transition-colors">
+                    <i data-lucide="mail" class="text-blue-400 w-6 h-6"></i>
+                    <div>
+                        <p class="text-xs text-slate-400">Email</p>
+                        <p class="text-sm font-semibold text-blue-300">ahmadghnnam60@gmail.com</p>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/ahmed-s-ghannam" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 bg-slate-900/50 border border-blue-500/20 rounded-lg hover:border-blue-500/50 transition-colors">
+                    <i data-lucide="linkedin" class="text-blue-400 w-6 h-6"></i>
+                    <div>
+                        <p class="text-xs text-slate-400">LinkedIn</p>
+                        <p class="text-sm font-semibold text-blue-300">View Profile</p>
+                    </div>
+                </a>
+                <a href="https://github.com/ahmed123234" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 bg-slate-900/50 border border-blue-500/20 rounded-lg hover:border-blue-500/50 transition-colors">
+                    <i data-lucide="github" class="text-blue-400 w-6 h-6"></i>
+                    <div>
+                        <p class="text-xs text-slate-400">GitHub</p>
+                        <p class="text-sm font-semibold text-blue-300">View Repos</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contactForm" class="space-y-4 bg-slate-900/50 border border-blue-500/20 rounded-lg p-8">
+                <input type="text" name="name" required placeholder="Your Name" class="w-full px-4 py-2 bg-slate-800 border border-blue-500/30 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-400 transition-colors">
+                <input type="email" name="email" required placeholder="Your Email" class="w-full px-4 py-2 bg-slate-800 border border-blue-500/30 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-400 transition-colors">
+                <textarea name="message" required placeholder="Your Message" rows="5" class="w-full px-4 py-2 bg-slate-800 border border-blue-500/30 rounded-lg text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-400 transition-colors resize-none"></textarea>
+                <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-blue-500/50 transition-all transform hover:scale-105">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-blue-500/20 bg-slate-900 py-8 px-4 text-center text-slate-400">
+        <p>© 2024 Java Backend Developer. Built with HTML, JS & CSS.</p>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Form Handling
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            
+            alert(`Thank you for reaching out! I'll get back to you soon.\n\nName: ${name}\nEmail: ${email}`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
